@@ -1,0 +1,9 @@
+<h1>{{ employee.name }}</h1>
+<p>Email: {{ employee.email }}</p>
+<p>Department: {{ employee.department }}</p>
+<p>Salary: {{ employee.salary }}</p>
+
+<a href="{% url 'employee_edit' employee.id %}">Edit</a>
+<a href="{% url 'employee_delete' employee.id %}">Delete</a>
+<br>
+<a href="{% url 'employee_list' %}">Back</a>

@@ -1,0 +1,12 @@
+<h1>Employees</h1>
+<a href="{% url 'employee_add' %}">Add Employee</a>
+
+<ul>
+    {% for emp in employees %}
+        <li>
+            <a href="{% url 'employee_detail' emp.id %}">
+                {{ emp.name }} - {{ emp.department }}
+            </a>
+        </li>
+    {% endfor %}
+</ul>
