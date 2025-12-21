@@ -1,12 +1,25 @@
 <h1>Employees</h1>
+{% if user.is_authenticated %}
 <a href="{% url 'employee_add' %}">Add Employee</a>
+{% endif %}
 
 <ul>
     {% for emp in employees %}
-        <li>
-            <a href="{% url 'employee_detail' emp.id %}">
-                {{ emp.name }} - {{ emp.department }}
-            </a>
-        </li>
+    <li>
+        <a href="{% url 'employee_detail' emp.id %}">
+            {{ emp.name }} - {{ emp.department }}
+        </a>
+    </li>
     {% endfor %}
+
+    <p>Welcome {{ request.user.username }}</p>
+
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+        <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Login</button>
+    </form>
 </ul>
